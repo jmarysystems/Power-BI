@@ -60,6 +60,14 @@ table{width:100%;border-collapse:collapse;font-size:12.5px}
 th{background:#141b4d;color:#fff;text-align:left;padding:8px 10px;font-size:11px;text-transform:uppercase;letter-spacing:.3px;white-space:nowrap}
 td{padding:7px 10px;border-bottom:1px solid #eef1f6;white-space:nowrap}
 tbody tr:hover td{background:#fdf6d8}
+tr.setor{cursor:pointer}
+tr.setor td:first-child{font-weight:700;color:var(--navy)}
+tr.setor .exp{display:inline-block;width:18px;height:18px;line-height:16px;text-align:center;border:1px solid #9aa7c7;border-radius:4px;background:#eef2f7;color:var(--navy);font-weight:700;margin-right:8px}
+tr.produto{display:none}
+tr.produto.visivel{display:table-row}
+tr.produto td:first-child{padding-left:34px;color:#33415e}
+tr.produto.sub td:first-child{padding-left:34px;font-weight:700;color:var(--navy)}
+tr.produto.sem td{padding-left:34px;color:var(--mut);font-style:italic;white-space:normal}
 .n{text-align:right;font-variant-numeric:tabular-nums}
 tfoot td{background:#eef2f7;font-weight:700}
 .pos{color:var(--grn);font-weight:600}.neg{color:var(--red);font-weight:600}
@@ -402,16 +410,34 @@ tfoot td{background:#eef2f7;font-weight:700}
   </div>
   <div class="box"><table>
     <thead><tr><th>Setor</th><th class="n">Quantidade_Produtos</th><th class="n">Qtde_Ano_Anterior</th><th class="n">Variação Qtde_Ano_%</th><th class="n">Venda (R$)</th><th class="n">Venda Ano Anterior</th><th class="n">Var (%) Ano Anterior</th><th class="n">% Margem</th></tr></thead>
-    <tbody>
-      <tr><td>FLV</td><td class="n">25.296,65</td><td class="n">25.744,52</td><td class="n"><span class="neg">-1,74%</span></td><td class="n">187.899,01</td><td class="n">168.377,26</td><td class="n"><span class="pos">11,59%</span></td><td class="n">27,31%</td></tr>
-      <tr><td>FRIGORIFICO</td><td class="n">9.165,25</td><td class="n">9.190,01</td><td class="n"><span class="neg">-0,27%</span></td><td class="n">246.441,31</td><td class="n">223.555,63</td><td class="n"><span class="pos">10,24%</span></td><td class="n">29,97%</td></tr>
-      <tr><td>FRIOS</td><td class="n">38.442,13</td><td class="n">38.028,90</td><td class="n"><span class="pos">1,09%</span></td><td class="n">346.317,67</td><td class="n">322.334,87</td><td class="n"><span class="pos">7,44%</span></td><td class="n">28,19%</td></tr>
-      <tr><td>MERCEARIA</td><td class="n">208.257,06</td><td class="n">219.082,62</td><td class="n"><span class="neg">-4,94%</span></td><td class="n">1.114.003,55</td><td class="n">1.076.922,07</td><td class="n"><span class="pos">3,44%</span></td><td class="n">22,79%</td></tr>
-      <tr><td>PADARIA</td><td class="n">5.909,16</td><td class="n">5.711,20</td><td class="n"><span class="pos">3,47%</span></td><td class="n">64.918,13</td><td class="n">61.220,45</td><td class="n"><span class="pos">6,04%</span></td><td class="n">31,52%</td></tr>
+    <tbody id="tb-crescimento">
+      <tr class="setor" data-setor="flv"><td><span class="exp">+</span>FLV</td><td class="n">25.296,65</td><td class="n">25.744,52</td><td class="n"><span class="neg">-1,74%</span></td><td class="n">187.899,01</td><td class="n">168.377,26</td><td class="n"><span class="pos">11,59%</span></td><td class="n">27,31%</td></tr>
+      <tr class="produto sem" data-pai="flv"><td colspan="8">Sem detalhamento por produto neste print — só o total do setor está disponível. Manda um print com o FLV aberto que eu incluo os produtos.</td></tr>
+      <tr class="setor" data-setor="frigorifico"><td><span class="exp">+</span>FRIGORIFICO</td><td class="n">9.165,25</td><td class="n">9.190,01</td><td class="n"><span class="neg">-0,27%</span></td><td class="n">246.441,31</td><td class="n">223.555,63</td><td class="n"><span class="pos">10,24%</span></td><td class="n">29,97%</td></tr>
+      <tr class="produto sub" data-pai="frigorifico"><td>FRIGORIFICO — subtotal do grupo</td><td class="n">8.106,18</td><td class="n">7.993,14</td><td class="n"><span class="pos">1,41%</span></td><td class="n">226.750,18</td><td class="n">204.730,90</td><td class="n"><span class="pos">10,76%</span></td><td class="n">30,25%</td></tr>
+      <tr class="produto" data-pai="frigorifico"><td>100200 - ALCATRA BOV KG</td><td class="n">18,44</td><td class="n">50,87</td><td class="n"><span class="neg">-63,75%</span></td><td class="n">1.112,65</td><td class="n">2.538,11</td><td class="n"><span class="neg">-56,16%</span></td><td class="n">23,97%</td></tr>
+      <tr class="produto" data-pai="frigorifico"><td>100205 - BISTECA BOVINA TRASEIRO KG</td><td class="n">—</td><td class="n">79,83</td><td class="n"><span class="neg">-100,00%</span></td><td class="n">—</td><td class="n">3.026,30</td><td class="n"><span class="neg">-100,00%</span></td><td class="n">—</td></tr>
+      <tr class="produto" data-pai="frigorifico"><td>100209 - CARNE DE SOL KG</td><td class="n">16,17</td><td class="n">8,16</td><td class="n"><span class="pos">98,21%</span></td><td class="n">812,77</td><td class="n">407,05</td><td class="n"><span class="pos">99,67%</span></td><td class="n">46,30%</td></tr>
+      <tr class="produto" data-pai="frigorifico"><td>100213 - CHAN DE FORA</td><td class="n">4,03</td><td class="n">20,24</td><td class="n"><span class="neg">-80,07%</span></td><td class="n">185,98</td><td class="n">772,86</td><td class="n"><span class="neg">-75,94%</span></td><td class="n">24,32%</td></tr>
+      <tr class="produto" data-pai="frigorifico"><td>100214 - CONTRA FILE BOVINO KG</td><td class="n">5,10</td><td class="n">18,48</td><td class="n"><span class="neg">-72,40%</span></td><td class="n">356,50</td><td class="n">1.014,34</td><td class="n"><span class="neg">-64,85%</span></td><td class="n">27,07%</td></tr>
+      <tr class="produto" data-pai="frigorifico"><td>100217 - PONTA AGULHA C/OSSO COSTELA BOVINA KG</td><td class="n">111,47</td><td class="n">0,59</td><td class="n"><span class="pos">18730,07%</span></td><td class="n">3.307,57</td><td class="n">15,98</td><td class="n"><span class="pos">20598,19%</span></td><td class="n">27,32%</td></tr>
+      <tr class="produto" data-pai="frigorifico"><td>100218 - COSTELINHA SUINA KG</td><td class="n">261,40</td><td class="n">193,65</td><td class="n"><span class="pos">34,99%</span></td><td class="n">6.039,34</td><td class="n">5.157,26</td><td class="n"><span class="pos">17,10%</span></td><td class="n">20,37%</td></tr>
+      <tr class="produto" data-pai="frigorifico"><td>100221 - COXAO MOLE RESF KG</td><td class="n">87,25</td><td class="n">111,90</td><td class="n"><span class="neg">-22,03%</span></td><td class="n">4.671,93</td><td class="n">4.828,18</td><td class="n"><span class="neg">-3,24%</span></td><td class="n">26,29%</td></tr>
+      <tr class="produto" data-pai="frigorifico"><td>100223 - CUPIM BOVINO</td><td class="n">298,25</td><td class="n">220,44</td><td class="n"><span class="pos">35,30%</span></td><td class="n">11.503,82</td><td class="n">7.678,12</td><td class="n"><span class="pos">49,83%</span></td><td class="n">19,89%</td></tr>
+      <tr class="produto" data-pai="frigorifico"><td>100227 - FIGADO BOVINO KG</td><td class="n">295,26</td><td class="n">252,34</td><td class="n"><span class="pos">17,01%</span></td><td class="n">6.531,46</td><td class="n">4.114,44</td><td class="n"><span class="pos">58,74%</span></td><td class="n">45,76%</td></tr>
+      <tr class="produto" data-pai="frigorifico"><td>100235 - MAMINHA BOV</td><td class="n">33,13</td><td class="n">19,04</td><td class="n"><span class="pos">73,96%</span></td><td class="n">2.059,95</td><td class="n">950,32</td><td class="n"><span class="pos">116,76%</span></td><td class="n">19,51%</td></tr>
+      <tr class="produto" data-pai="frigorifico"><td>100240 - ORELHA SUINA</td><td class="n">36,51</td><td class="n">29,25</td><td class="n"><span class="pos">24,80%</span></td><td class="n">365,00</td><td class="n">556,14</td><td class="n"><span class="neg">-34,37%</span></td><td class="n">70,09%</td></tr>
+      <tr class="produto" data-pai="frigorifico"><td>100244 - SARRABULHO KG</td><td class="n">35,33</td><td class="n">51,44</td><td class="n"><span class="neg">-31,31%</span></td><td class="n">348,11</td><td class="n">386,09</td><td class="n"><span class="neg">-9,84%</span></td><td class="n">66,31%</td></tr>
+      <tr class="setor" data-setor="frios"><td><span class="exp">+</span>FRIOS</td><td class="n">38.442,13</td><td class="n">38.028,90</td><td class="n"><span class="pos">1,09%</span></td><td class="n">346.317,67</td><td class="n">322.334,87</td><td class="n"><span class="pos">7,44%</span></td><td class="n">28,19%</td></tr>
+      <tr class="produto sem" data-pai="frios"><td colspan="8">Sem detalhamento por produto neste print — só o total do setor está disponível. Manda um print com o FRIOS aberto que eu incluo os produtos.</td></tr>
+      <tr class="setor" data-setor="mercearia"><td><span class="exp">+</span>MERCEARIA</td><td class="n">208.257,06</td><td class="n">219.082,62</td><td class="n"><span class="neg">-4,94%</span></td><td class="n">1.114.003,55</td><td class="n">1.076.922,07</td><td class="n"><span class="pos">3,44%</span></td><td class="n">22,79%</td></tr>
+      <tr class="produto sem" data-pai="mercearia"><td colspan="8">Sem detalhamento por produto neste print — só o total do setor está disponível. Manda um print com a MERCEARIA aberta que eu incluo os produtos.</td></tr>
+      <tr class="setor" data-setor="padaria"><td><span class="exp">+</span>PADARIA</td><td class="n">5.909,16</td><td class="n">5.711,20</td><td class="n"><span class="pos">3,47%</span></td><td class="n">64.918,13</td><td class="n">61.220,45</td><td class="n"><span class="pos">6,04%</span></td><td class="n">31,52%</td></tr>
+      <tr class="produto sem" data-pai="padaria"><td colspan="8">Sem detalhamento por produto neste print — só o total do setor está disponível. Manda um print com a PADARIA aberta que eu incluo os produtos.</td></tr>
     </tbody>
     <tfoot><tr><td>Total</td><td class="n">287.070,24</td><td class="n">297.757,25</td><td class="n"><span class="neg">-3,59%</span></td><td class="n">1.959.579,67</td><td class="n">1.852.410,28</td><td class="n"><span class="pos">5,79%</span></td><td class="n">25,37%</td></tr></tfoot>
   </table></div>
-  <div class="nota"><b>Fonte:</b> relatório VENDAS CLAECK, página Análise de Crescimento — Loja Lj02 - Pq. Santana, 01/11/2026 a 28/11/2026, Setor Todos, dados atualizados em 05/12/2026.</div>
+  <div class="nota"><b>Clique no setor para abrir as subcategorias:</b> o FRIGORIFICO abre com o subtotal do grupo e os produtos visíveis no print. Os produtos listados são só os primeiros do print — por isso a soma deles não fecha o total do setor. Os demais setores ainda não têm detalhamento por produto. <b>Fonte:</b> relatório VENDAS CLAECK, página Análise de Crescimento — Loja Lj02 - Pq. Santana, 01/11/2026 a 28/11/2026, Setor Todos, dados atualizados em 05/12/2026.</div>
 </section>
 
 </main>
@@ -425,6 +451,15 @@ document.getElementById('nav').addEventListener('click', function (ev) {
   document.querySelectorAll('#nav button').forEach(function (b) { b.classList.toggle('on', b === botao); });
   document.querySelectorAll('.tab').forEach(function (s) { s.classList.toggle('on', s.id === 't-' + botao.dataset.id); });
   window.scrollTo(0, 0);
+});
+document.getElementById('tb-crescimento').addEventListener('click', function (ev) {
+  var linha = ev.target.closest('tr.setor');
+  if (!linha) return;
+  var aberto = linha.classList.toggle('aberto');
+  linha.querySelector('.exp').textContent = aberto ? '−' : '+';
+  document.querySelectorAll('#tb-crescimento tr.produto[data-pai="' + linha.dataset.setor + '"]').forEach(function (r) {
+    r.classList.toggle('visivel', aberto);
+  });
 });
 </script>
 </body>
